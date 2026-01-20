@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ABYTAMIN - Escritorio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #FFFDD0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .contenedor-principal {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            border: 2px solid #FFD700;
+        }
+        /* Sección del Búho (Izquierda) */
+        .seccion-buho {
+            text-align: center;
+            max-width: 350px;
+        }
+        h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+            color: #000;
+            text-shadow: 1px 1px 0px #FFD700;
+        }
+        .buho-img {
+            width: 200px; 
+            height: auto;
+            margin-bottom: 25px;
+        }
+        .mensaje-buho {
+            background: #000;
+            color: #FFD700;
+            padding: 20px;
+            border-radius: 20px;
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.4;
+            border-left: 5px solid #1eb2a6;
+            margin-bottom: 20px;
+        }
+
+        /* ESTILOS DE LOS NUEVOS BOTONES */
+        .contenedor-botones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn-accion {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 30px;
+            width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .btn-accion:hover { transform: scale(1.05); }
+        .btn-tienda { background: linear-gradient(45deg, #28a745, #2ecc71); }
+        .btn-facebook { background: linear-gradient(45deg, #1877F2, #0056b3); }
+
+        /* El Círculo (Derecha) */
+        .circulo-central {
+            width: 450px;
+            height: 450px;
+            background: #1eb2a6;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            border: 10px solid #f9f9f9;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+        }
+        .burbuja {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            color: #333;
+            border: 2px solid #FFD700;
+        }
+        .burbuja:hover {
+            transform: scale(1.25);
+            z-index: 10;
+            background: #FFD700;
+            color: #000;
+        }
+        .burbuja span { font-size: 30px; }
+        .burbuja small { font-weight: bold; font-size: 11px; }
+
+        .b1 { top: -15px; } 
+        .b2 { top: 80px; right: -25px; } 
+        .b3 { bottom: 80px; right: -25px; }
+        .b4 { bottom: -15px; }
+        .b5 { bottom: 80px; left: -25px; }
+        .b6 { top: 80px; left: -25px; }
+
+        #resultado-texto {
+            padding: 30px;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor-principal">
+    
+    <div class="seccion-buho">
+        <h1>ABYTAMIN</h1>
+        <img src="buho.png" alt="Búho Sabio" class="buho-img" onerror="this.style.display='none'; document.getElementById('emoji-buho').style.display='block';">
+        <div id="emoji-buho" style="display:none; font-size:100px; margin-bottom:20px;">🦉</div>
+        
+        <div class="mensaje-buho" id="burbuja-texto">
+            "Hola, soy tu guía de bienestar. Selecciona un área para ver mi recomendación."
+        </div>
+
+        <div class="contenedor-botones">
+            <a href="https://ismerely.me//GenDisplay.php?FE=PAGE&CLAV=402287" target="_blank" class="btn-accion btn-tienda">
+                <i class="fas fa-shopping-cart"></i> Inscribirse / Comprar
+            </a>
+            <a href="https://www.facebook.com/abyyhome.artdesign" target="_blank" class="btn-accion btn-facebook">
+                <i class="fab fa-facebook-f"></i> Página de Facebook
+            </a>
+        </div>
+    </div>
+
+    <div class="circulo-central">
+        <div id="resultado-texto">Elige una categoría<br>alrededor</div>
+
+        <div class="burbuja b1" onclick="mostrar('Energía', '⚡', 'MyLive-T', '¡Para rendir al 100%!')">
+            <span>⚡</span><small>Energía</small>
+        </div>
+        <div class="burbuja b2" onclick="mostrar('Defensas', '🛡️', 'Revenue Juice o Shake', 'Protección total.')">
+            <span>🛡️</span><small>Inmune</small>
+        </div>
+        <div class="burbuja b3" onclick="mostrar('Sueño', '🌙', 'My Mahal Caps', 'Descanso real.')">
+            <span>🌙</span><small>Sueño</small>
+        </div>
+        <div class="burbuja b4" onclick="mostrar('Mente', '🧠', 'My ST-Mory Caps', 'Máximo enfoque.')">
+            <span>🧠</span><small>Memoria</small>
+        </div>
+        <div class="burbuja b5" onclick="mostrar('Piel', '🌸', 'Avancely Botox', 'Belleza natural.')">
+            <span>🌸</span><small>Belleza</small>
+        </div>
+        <div class="burbuja b6" onclick="mostrar('Digestión', '🍃', 'BeGreen', 'Siente la ligereza.')">
+            <span>🍃</span><small>Digestión</small>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function mostrar(titulo, icono, producto, frase) {
+    document.getElementById('resultado-texto').innerHTML = 
+        "<span style='font-size:40px'>" + icono + "</span><br>" + 
+        "<span style='color:#FFD700; font-size:28px;'>" + titulo + "</span><br>" + 
+        "<small>Te recomendamos:</small><br><strong>" + producto + "</strong>";
+    
+    document.getElementById('burbuja-texto').innerHTML = 
+        "\"¡Sabia elección! El " + producto + " es ideal para " + titulo.toLowerCase() + ". " + frase + "\"";
+}
+</script>
+
+</body>
+</html>
